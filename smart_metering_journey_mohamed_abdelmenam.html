@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>محمد عبدالمنعم | رحلتي في عالم العدادات الذكية</title>
+
+  <!-- Google Fonts: Cairo (Arabic), Plus Jakarta Sans (English), JetBrains Mono (Technical Tags) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07090E',
+          },
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            english: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: #07090E;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    html[lang="ar"] body { font-family: 'Cairo', sans-serif; }
+    html[lang="en"] body { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* Mobile Zero-Scroll Viewport Lock (<= 768px) */
+    @media (max-width: 768px) {
+      html, body, #mobile-canvas {
+        height: 100dvh;
+        max-height: 100dvh;
+        overflow: hidden !important;
+        overscroll-behavior: none !important;
+        touch-action: none !important;
+      }
+    }
+
+    /* Seamless Architectural Grid Watermark */
+    .canvas-watermark {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Dynamic Ambient Atmospheric Radial Lighting */
+    .ambient-orb {
+      transition: background 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      filter: blur(125px);
+      will-change: transform, background;
+    }
+
+    /* Gentle Continuous Swaying Cue for Rightward Progression */
+    @keyframes swayRight {
+      0%, 100% { transform: translateX(0px); opacity: 0.85; }
+      35% { transform: translateX(10px); opacity: 1; }
+      65% { transform: translateX(3px); opacity: 0.92; }
+    }
+
+    /* Gentle Continuous Swaying Cue for Leftward Progression */
+    @keyframes swayLeft {
+      0%, 100% { transform: translateX(0px); opacity: 0.85; }
+      35% { transform: translateX(-10px); opacity: 1; }
+      65% { transform: translateX(-3px); opacity: 0.92; }
+    }
+
+    .animate-sway-right {
+      animation: swayRight 2.2s ease-in-out infinite;
+    }
+
+    .animate-sway-left {
+      animation: swayLeft 2.2s ease-in-out infinite;
+    }
+
+    /* Box-Free Typographic Inline Tags (Hairline Underline Only) */
+    .editorial-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.02em;
+    }
+
+    .tag-amber {
+      color: #FCD34D;
+      background: rgba(245, 158, 11, 0.07);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.45);
+    }
+
+    .tag-cyan {
+      color: #67E8F9;
+      background: rgba(56, 189, 248, 0.07);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.45);
+    }
+
+    .tag-bridge {
+      color: #E2E8F0;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.08), rgba(56, 189, 248, 0.08));
+      border-bottom: 1px solid rgba(125, 211, 252, 0.45);
+    }
+
+    /* High-Contrast Luminous Editorial Numerals */
+    .luminous-numeral-field {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(3.3rem, 8.5vw, 5.6rem);
+      font-weight: 800;
+      line-height: 1;
+      opacity: 1;
+      user-select: none;
+      background: linear-gradient(135deg, #FFFFFF 10%, #FBBF24 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 22px rgba(251, 191, 36, 0.4));
+    }
+
+    .luminous-numeral-tech {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(3.3rem, 8.5vw, 5.6rem);
+      font-weight: 800;
+      line-height: 1;
+      opacity: 1;
+      user-select: none;
+      background: linear-gradient(135deg, #FFFFFF 10%, #38BDF8 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 22px rgba(56, 189, 248, 0.4));
+    }
+
+    .luminous-numeral-bridge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(3.3rem, 8.5vw, 5.6rem);
+      font-weight: 800;
+      line-height: 1;
+      opacity: 1;
+      user-select: none;
+      background: linear-gradient(135deg, #FBBF24 10%, #FFFFFF 50%, #38BDF8 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 24px rgba(125, 211, 252, 0.4));
+    }
+
+    /* Animated SVG Signal-to-Code Pulse */
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -32; }
+    }
+
+    .animate-signal-flow {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 1.4s linear infinite;
+    }
+
+    /* Smooth Editorial Content Reveal */
+    @keyframes editorialFade {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-editorial {
+      animation: editorialFade 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Minimal Scrollbar for Desktop */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #07090E; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-obsidian canvas-watermark text-slate-100 antialiased selection:bg-amber-400/25 selection:text-amber-200">
+
+  <!-- =====================================================================
+       UNIFIED AMBIENT ATMOSPHERIC LAYER
+       ===================================================================== -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+    <div id="orb-primary" class="ambient-orb absolute -top-28 -left-24 h-[26rem] w-[26rem] rounded-full"
+         style="background: radial-gradient(circle, rgba(245,158,11,0.16) 0%, rgba(16,185,129,0.06) 55%, transparent 75%);">
+    </div>
+    <div id="orb-secondary" class="ambient-orb absolute -bottom-28 -right-24 h-[26rem] w-[26rem] rounded-full"
+         style="background: radial-gradient(circle, rgba(56,189,248,0.16) 0%, rgba(99,102,241,0.08) 55%, transparent 75%);">
+    </div>
+
+    <!-- Subtle Telemetry Sine Wave Watermark -->
+    <svg class="absolute inset-0 h-full w-full opacity-[0.03]" preserveAspectRatio="none" viewBox="0 0 1440 900" fill="none">
+      <path d="M-80 260 C 260 120, 540 420, 880 260 C 1180 120, 1340 340, 1520 220" stroke="white" stroke-width="1.2" />
+      <path d="M-80 540 C 310 680, 620 390, 960 540 C 1240 660, 1360 460, 1520 560" stroke="white" stroke-width="1.2" />
+      <path d="M-80 740 C 220 640, 580 820, 920 710 C 1220 610, 1380 760, 1520 690" stroke="white" stroke-width="0.9" />
+    </svg>
+  </div>
+
+  <!-- =====================================================================
+       MOBILE ZERO-SCROLL EDITORIAL DECK (<= 768px — 100dvh, NO BOXES)
+       ===================================================================== -->
+  <div id="mobile-canvas" class="md:hidden relative w-full h-[100dvh] max-h-[100dvh] overflow-hidden flex flex-col justify-between select-none">
+
+    <!-- Minimal Top Header: ONLY User Name + Dynamic Current Stage + Language Toggle -->
+    <header class="relative z-20 shrink-0 px-5 pt-4 pb-2">
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" onclick="goToHome()" class="flex items-center gap-2.5 text-start group min-w-0">
+          <span class="text-xs font-extrabold text-white tracking-tight truncate" data-i18n="user_name">محمد عبدالمنعم</span>
+          <span class="h-3 w-[1px] bg-white/20 shrink-0"></span>
+          <span id="m-current-stage" class="text-xs font-bold text-amber-300 truncate transition-colors duration-300">البداية</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="toggleLanguage()"
+          class="shrink-0 font-mono text-xs font-semibold tracking-wider text-slate-200 hover:text-white px-2.5 py-1 rounded-full bg-white/[0.04] border-b border-white/25 active:scale-95 transition-all"
+        >
+          <span class="lang-btn-text">EN</span>
+        </button>
+      </div>
+
+      <!-- 1px Gradient Hairline Progress Indicator (Tappable Segments) -->
+      <div id="m-hairline-wrap" dir="ltr" class="mt-3 w-full flex items-center gap-1 opacity-0 transition-opacity duration-300">
+        <!-- Rendered Dynamically -->
+      </div>
+    </header>
+
+    <!-- Live Parallax Editorial Stage (Zero Boxy Containers) -->
+    <main id="m-parallax-stage" class="relative z-10 flex-1 flex flex-col justify-center px-6 overflow-hidden will-change-transform">
+      <!-- Rendered Dynamically by renderMobileStage() -->
+    </main>
+
+    <!-- Bottom Directional Hint Area (1px Top Hairline, Zero Boxes) -->
+    <footer id="m-edge-footer" dir="ltr" class="relative z-20 shrink-0 px-5 pb-5 pt-3 border-t border-white/[0.08]">
+      <!-- Rendered Dynamically by renderMobileStage() -->
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       DESKTOP SEAMLESS EDITORIAL PAGE (> 768px — ZERO BOXES)
+       ===================================================================== -->
+  <div id="desktop-canvas" class="hidden md:block">
+
+    <!-- Minimal Top Bar: User Name + Dynamic Current Stage + Section Links + Language & Present Buttons -->
+    <header class="sticky top-0 z-40 bg-obsidian/80 backdrop-blur-md border-b border-white/[0.08]">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-8 py-4">
+        <a href="#sec-home" class="flex items-center gap-3 group">
+          <span class="text-sm font-extrabold text-white tracking-tight" data-i18n="user_name">محمد عبدالمنعم</span>
+          <span class="h-4 w-[1px] bg-white/20"></span>
+          <span id="d-current-stage" class="text-sm font-bold text-amber-300 transition-colors duration-300">البداية</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-6 text-xs font-medium text-slate-400">
+          <a href="#sec-home" class="hover:text-white transition-colors">00</a>
+          <a href="#sec-track1" class="hover:text-amber-300 transition-colors">01 // Field</a>
+          <a href="#sec-bridge" class="hover:text-white transition-colors">Bridge</a>
+          <a href="#sec-track2" class="hover:text-cyan-300 transition-colors">02 // Tech</a>
+        </nav>
+
+        <div class="flex items-center gap-6">
+          <button
+            type="button"
+            onclick="openPresentationOverlay(0)"
+            class="flex items-center gap-2 text-xs font-semibold text-cyan-300 hover:text-cyan-200 transition-colors"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+            <span data-i18n="btn_present">وضع العرض</span>
+          </button>
+
+          <span class="h-4 w-[1px] bg-white/15"></span>
+
+          <button
+            type="button"
+            onclick="toggleLanguage()"
+            class="font-mono text-xs font-semibold tracking-wider text-amber-300 hover:text-amber-200 border-b border-amber-400/40 pb-0.5 transition-colors"
+          >
+            <span class="lang-btn-text">EN</span>
+          </button>
+        </div>
+      </div>
+      <!-- Desktop Scroll Progress Hairline -->
+      <div class="h-[2px] w-full bg-white/[0.04]">
+        <div id="d-scroll-progress" class="h-full w-0 bg-gradient-to-r from-amber-400 via-white to-cyan-400 transition-[width] duration-150 ease-out"></div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-8">
+
+      <!-- SECTION 1: HERO EDITORIAL INTRO (Mentions Madkour Utilities ONCE here) -->
+      <section id="sec-home" data-stage-type="home" class="relative py-24 lg:py-32 border-b border-white/[0.08]">
+        <div class="max-w-4xl">
+          <div class="inline-flex items-center gap-3 mb-6">
+            <span class="h-[1px] w-10 bg-amber-400/75"></span>
+            <span class="font-mono text-xs tracking-[0.18em] uppercase text-amber-300" data-i18n="hero_eyebrow">أكتوبر 2024 — بداية المسار</span>
+          </div>
+
+          <h1 data-i18n="hero_title" class="text-4xl lg:text-6xl font-black tracking-tight text-white leading-[1.18] mb-8">
+            من الميدان إلى البرمجة: رحلتي في عالم العدادات الذكية
+          </h1>
+
+          <p data-i18n="hero_subtitle" class="text-xl lg:text-2xl font-light text-slate-300 leading-relaxed max-w-3xl mb-14">
+            بدأت رحلتي في قطاع المرافق مع شركة مدكور للمرافق في أكتوبر 2024 قادماً من خلفية في كهرباء السلسيون التقليدية، ليتشكل مساري المهني من مسارين متكاملين—الميداني والتقني—لا يكتمل أحدهما بدون الآخر.
+          </p>
+        </div>
+
+        <!-- Typographic Metrics Separated by 1px Hairlines (Zero Boxes) -->
+        <div class="grid grid-cols-4 border-t border-white/[0.08] pt-10">
+          <div class="pe-6 border-e border-white/[0.08]">
+            <div class="font-mono text-2xl lg:text-3xl font-semibold text-amber-300 mb-1.5">OCT 2024</div>
+            <div class="text-xs lg:text-sm text-slate-400" data-i18n="d_stat_1_lbl">بداية الرحلة في قطاع المرافق</div>
+          </div>
+          <div class="px-6 border-e border-white/[0.08]">
+            <div class="font-mono text-2xl lg:text-3xl font-semibold text-white mb-1.5">2 TRACKS</div>
+            <div class="text-xs lg:text-sm text-slate-400" data-i18n="d_stat_2_lbl">مساران متكاملان: ميداني وتقني</div>
+          </div>
+          <div class="px-6 border-e border-white/[0.08]">
+            <div class="font-mono text-2xl lg:text-3xl font-semibold text-cyan-300 mb-1.5">5+ MODELS</div>
+            <div class="text-xs lg:text-sm text-slate-400" data-i18n="d_stat_3_lbl">موديلات عدادات كهرباء ومياه</div>
+          </div>
+          <div class="ps-6">
+            <div class="font-mono text-2xl lg:text-3xl font-semibold text-sky-300 mb-1.5">+9,000 METERS</div>
+            <div class="text-xs lg:text-sm text-slate-400" data-i18n="d_stat_4_lbl">عداد تم حل مشكلاتها بالهندسة العكسية</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: TRACK 1 — FIELD & OPERATIONAL -->
+      <section id="sec-track1" data-stage-type="field" class="py-24 border-b border-white/[0.08]">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
+          <div>
+            <div class="inline-flex items-center gap-3 mb-3">
+              <span class="h-[1px] w-8 bg-amber-400"></span>
+              <span class="font-mono text-xs tracking-[0.2em] uppercase text-amber-300">TRACK 01 // FIELD & OPERATIONAL</span>
+            </div>
+            <h2 data-i18n="t1_title" class="text-3xl lg:text-5xl font-black text-white">المسار الميداني والتشغيلي</h2>
+          </div>
+          <p data-i18n="t1_sub_desktop" class="text-sm lg:text-base text-slate-400 max-w-md">
+            التركيب الاحترافي بعقلية الصيانة، إتقان العدادات غير المباشرة، وتشخيص الأعطال كنقطة انطلاق نحو البرمجة.
+          </p>
+        </div>
+
+        <div id="d-track1-rows" class="divide-y divide-white/[0.08]"></div>
+      </section>
+
+      <!-- SECTION 3: DEDICATED BRIDGE SECTION (THE TURNING POINT) -->
+      <section id="sec-bridge" data-stage-type="bridge" class="relative py-28 border-b border-white/[0.08] overflow-hidden">
+        <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div class="h-64 w-64 rounded-full bg-amber-500/12 blur-3xl -translate-x-20"></div>
+          <div class="h-64 w-64 rounded-full bg-sky-400/12 blur-3xl translate-x-20"></div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-center">
+          <div class="inline-flex items-center gap-3 mb-5">
+            <span class="h-[1px] w-12 bg-amber-400"></span>
+            <span class="font-mono text-xs tracking-[0.22em] uppercase bg-gradient-to-r from-amber-300 to-sky-300 bg-clip-text text-transparent font-bold" data-i18n="bridge_eyebrow">
+              نقطة التحول
+            </span>
+            <span class="h-[1px] w-12 bg-sky-400"></span>
+          </div>
+
+          <h2 data-i18n="bridge_title" class="text-3xl lg:text-5xl font-black text-white leading-tight mb-6">
+            من تشخيص الهاردوير إلى البرمجة والبروتوكولات
+          </h2>
+
+          <p data-i18n="bridge_desc" class="text-lg lg:text-xl font-light text-slate-300 leading-relaxed max-w-3xl mx-auto mb-10">
+            اكتمل المسار الميداني (3 محطات). تشخيص أعطال حساب الاستهلاك (CT/VT) والاتصال المركزي (HES) فتح الباب للانتقال إلى المسار التقني والبرمجي (5 محطات): فهم الأنظمة المدمجة وبناء حلول برمجية تتجاوز محدودية الأدوات الجاهزة.
+          </p>
+
+          <!-- Animated SVG Signal-to-Code Bridge Line -->
+          <div class="max-w-lg mx-auto mb-8">
+            <svg class="w-full h-10" viewBox="0 0 400 40" fill="none">
+              <defs>
+                <linearGradient id="bridgeGradDesktop" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#F59E0B" />
+                  <stop offset="50%" stop-color="#FFFFFF" />
+                  <stop offset="100%" stop-color="#38BDF8" />
+                </linearGradient>
+              </defs>
+              <circle cx="16" cy="20" r="4" fill="#F59E0B" />
+              <line x1="24" y1="20" x2="376" y2="20" stroke="url(#bridgeGradDesktop)" stroke-width="1.5" stroke-opacity="0.25" />
+              <line x1="24" y1="20" x2="376" y2="20" stroke="url(#bridgeGradDesktop)" stroke-width="2" class="animate-signal-flow" />
+              <circle cx="384" cy="20" r="4" fill="#38BDF8" />
+            </svg>
+          </div>
+
+          <!-- Hairline-Blended Milestone Strip -->
+          <div class="inline-flex items-center justify-center border-t border-b border-white/[0.1] py-4 px-8">
+            <span data-i18n="bridge_strip" class="font-mono text-xs lg:text-sm bg-gradient-to-r from-amber-300 via-white to-sky-300 bg-clip-text text-transparent font-semibold">
+              اكتمل المسار الميداني (3 محطات) ← يبدأ الآن المسار التقني (5 محطات)
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: TRACK 2 — TECHNICAL & SOFTWARE -->
+      <section id="sec-track2" data-stage-type="tech" class="py-24 lg:py-32">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
+          <div>
+            <div class="inline-flex items-center gap-3 mb-3">
+              <span class="h-[1px] w-8 bg-cyan-400"></span>
+              <span class="font-mono text-xs tracking-[0.2em] uppercase text-cyan-300">TRACK 02 // TECHNICAL & SOFTWARE</span>
+            </div>
+            <h2 data-i18n="t2_title" class="text-3xl lg:text-5xl font-black text-white">المسار التقني والبرمجي</h2>
+          </div>
+          <p data-i18n="t2_sub_desktop" class="text-sm lg:text-base text-slate-400 max-w-md">
+            من فهم الأنظمة المدمجة والبروتوكولات إلى بناء نظام AMI مخصص وإنقاذ أكثر من 9,000 عداد بالهندسة العكسية.
+          </p>
+        </div>
+
+        <div id="d-track2-rows" class="divide-y divide-white/[0.08]"></div>
+      </section>
+
+    </main>
+
+    <!-- Minimal Editorial Desktop Footer -->
+    <footer class="border-t border-white/[0.08] py-10">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-8 text-xs text-slate-400">
+        <div class="flex items-center gap-3">
+          <span class="font-bold text-slate-200" data-i18n="user_name">محمد عبدالمنعم</span>
+          <span class="h-3 w-[1px] bg-white/15"></span>
+          <span class="font-mono text-slate-500">Smart Metering Journey</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <button type="button" onclick="openPresentationOverlay(0)" class="text-cyan-300 hover:text-cyan-200 transition-colors" data-i18n="btn_present">وضع العرض</button>
+          <a href="#sec-home" class="font-mono text-slate-400 hover:text-white transition-colors">↑ Top</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       DESKTOP FULL-SCREEN SLIDE PRESENTATION OVERLAY
+       ===================================================================== -->
+  <div id="presentation-overlay" class="hidden fixed inset-0 z-50 bg-obsidian/98 backdrop-blur-2xl flex flex-col justify-between p-8 lg:p-14 select-none">
+    <!-- Ambient Glow Inside Presentation Overlay -->
+    <div id="pres-orb-1" class="ambient-orb pointer-events-none absolute -top-24 -left-24 h-[28rem] w-[28rem] rounded-full"></div>
+    <div id="pres-orb-2" class="ambient-orb pointer-events-none absolute -bottom-24 -right-24 h-[28rem] w-[28rem] rounded-full"></div>
+
+    <!-- Top Bar: ONLY User Name + Dynamic Current Stage + Language & Exit Buttons -->
+    <div class="relative z-10 flex items-center justify-between border-b border-white/[0.08] pb-4">
+      <div class="flex items-center gap-4">
+        <span class="text-sm font-extrabold text-white" data-i18n="user_name">محمد عبدالمنعم</span>
+        <span class="h-3.5 w-[1px] bg-white/20"></span>
+        <span id="pres-stage-name" class="text-sm font-bold text-amber-300">البداية</span>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <button
+          type="button"
+          onclick="toggleLanguage()"
+          class="font-mono text-xs font-semibold tracking-wider text-amber-300 hover:text-amber-200 border-b border-amber-400/40 pb-0.5"
+        >
+          <span class="lang-btn-text">EN</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="closePresentationOverlay()"
+          class="font-mono text-xs font-semibold text-slate-300 hover:text-white transition-colors"
+          data-i18n="btn_close_pres"
+        >
+          ✕ إنهاء العرض
+        </button>
+      </div>
+    </div>
+
+    <!-- Center Editorial Slide Stage -->
+    <div id="pres-stage" class="relative z-10 flex-1 flex items-center justify-center max-w-4xl mx-auto w-full py-8">
+      <!-- Populated Dynamically -->
+    </div>
+
+    <!-- Bottom Subtle Slide Navigation -->
+    <div dir="ltr" class="relative z-10 flex items-center justify-between border-t border-white/[0.08] pt-4">
+      <button
+        type="button"
+        onclick="prevPresentationSlide()"
+        class="font-mono text-xs text-slate-300 hover:text-white transition-colors py-1"
+      >
+        ← <span data-i18n="btn_prev">السابق</span>
+      </button>
+
+      <div id="pres-dots" class="flex items-center gap-2"></div>
+
+      <button
+        type="button"
+        onclick="nextPresentationSlide()"
+        class="font-mono text-xs text-cyan-300 hover:text-cyan-200 transition-colors py-1"
+      >
+        <span data-i18n="btn_next">التالي</span> →
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: UNIFIED SLIDE DECK ENGINE & ZERO-UNDEFINED SAFEGUARDS
+       ===================================================================== -->
+  <script>
+    /**
+     * Unified Slide Deck Array (Indexes 0..8):
+     * Index 0: Field Step 01
+     * Index 1: Field Step 02
+     * Index 2: Field Step 03
+     * Index 3: Dedicated Bridge Slide ("نقطة التحول" / "The Bridge")
+     * Index 4: Tech Step 01
+     * Index 5: Tech Step 02
+     * Index 6: Tech Step 03
+     * Index 7: Tech Step 04
+     * Index 8: Tech Step 05
+     */
+    const slidesData = [
+      // Index 0: Track 1 - Step 01
+      {
+        id: 't1-01',
+        type: 'field',
+        num: '01',
+        badge: { ar: '01 / 03', en: '01 / 03' },
+        title: { ar: 'التركيب الاحترافي بعقلية الصيانة', en: 'Installation with a Maintainability Mindset' },
+        body: {
+          ar: 'تركيب العدادات الأحادية والثلاثية المباشرة وغير المباشرة. التركيب الصحيح لا يعني بدء حساب الاستهلاك فقط، بل تنظيم الأسلاك بدقة لتسهيل القراءة الميدانية والصيانة المستقبلية دون إهدار وقت الفنيين.',
+          en: 'Field installation of Single-Phase, Direct 3-Phase, and Indirect 3-Phase meters. True craftsmanship means structured wiring layouts so future mass readings and maintenance happen rapidly without untangling chaos.'
+        },
+        tags: {
+          ar: ['عدادات أحادية', 'ثلاثية مباشرة', 'ثلاثية غير مباشرة', 'تنظيم الأسلاك'],
+          en: ['Single-Phase', 'Direct 3-Phase', 'Indirect 3-Phase', 'Structured Wiring']
+        }
+      },
+      // Index 1: Track 1 - Step 02
+      {
+        id: 't1-02',
+        type: 'field',
+        num: '02',
+        badge: { ar: '02 / 03', en: '02 / 03' },
+        title: { ar: 'إتقان العدادات الثلاثية غير المباشرة', en: 'Indirect 3-Phase Metering Mastery' },
+        body: {
+          ar: 'الدقة الهندسية في توصيل وترتيب أسلاك محولات التيار والجهد (CT/VT) لضمان موثوقية القياس وسلامة التشغيل طويل الأمد في الأحمال الكبيرة.',
+          en: 'Precision wiring and commissioning standards for CT/VT indirect meters to guarantee measurement accuracy and long-term operational reliability on heavy loads.'
+        },
+        tags: {
+          ar: ['محولات التيار CT', 'محولات الجهد VT', 'معايير السلامة'],
+          en: ['CT / VT Wiring', 'Measurement Accuracy', 'Commissioning']
+        }
+      },
+      // Index 2: Track 1 - Step 03
+      {
+        id: 't1-03',
+        type: 'field',
+        num: '03',
+        badge: { ar: '03 / 03', en: '03 / 03' },
+        title: { ar: 'تشخيص الأعطال: نقطة التحول', en: 'Fault Diagnostics: The Turning Point' },
+        body: {
+          ar: 'العداد الذكي يجمع بين حساب الاستهلاك (قيم CT/VT) والاتصال المركزي مع الـ HES. تشخيص أعطال الشقين حتّم الانتقال من الهاردوير إلى البرامج التقنية للتحكم في الإعدادات وحل المشاكل من جذورها.',
+          en: 'Smart meters unite metrology (CT/VT ratios) and central HES communication. Diagnosing faults across both pillars required mastering configuration software to solve issues at the root.'
+        },
+        tags: {
+          ar: ['حساب الاستهلاك', 'اتصال HES', 'تشخيص الأعطال'],
+          en: ['Metrology & CT/VT', 'HES Communication', 'Root-Cause Diagnostics']
+        }
+      },
+      // Index 3: DEDICATED BRIDGE SLIDE
+      {
+        id: 'bridge-slide',
+        type: 'bridge',
+        num: '⇄',
+        badge: { ar: 'الانتقال للمسار الثاني', en: 'TRANSITION' },
+        title: { ar: 'من تشخيص الهاردوير إلى البرمجة والبروتوكولات', en: 'From Hardware Diagnostics to Embedded Protocols & Software' },
+        body: {
+          ar: 'اكتمل المسار الميداني (3 محطات). الآن ننتقل إلى المسار التقني والبرمجي (5 محطات): كيف يفكر العداد الذكي، كيف يتخاطب مع الأنظمة، وكيف نبني حلولاً تتجاوز محدودية البرامج الجاهزة.',
+          en: 'Field Track complete (3 milestones). Now entering the Technical & Software Track (5 milestones): how smart meters communicate, and how custom software overcomes off-the-shelf limits.'
+        },
+        milestone: {
+          ar: 'اكتمل المسار الميداني (3 محطات) ← يبدأ الآن المسار التقني (5 محطات)',
+          en: 'Field Track Complete (3 Steps) → Entering Technical Track (5 Steps)'
+        },
+        tags: {
+          ar: ['Hardware → Firmware', 'CT/VT & HES Bridge', 'Custom AMI Vision'],
+          en: ['Hardware → Firmware', 'CT/VT & HES Bridge', 'Custom AMI Vision']
+        }
+      },
+      // Index 4: Track 2 - Step 01
+      {
+        id: 't2-01',
+        type: 'tech',
+        num: '01',
+        badge: { ar: '01 / 05', en: '01 / 05' },
+        title: { ar: 'ما وراء الأزرار: فهم الأنظمة المدمجة', en: 'Beyond the UI: Understanding Embedded Systems' },
+        body: {
+          ar: 'العمل على عدادات Iskraemeco / Wasion مسبقة الدفع بمودم 4G وبرنامج MPMS 19 عبر السوندة الضوئية (Optical Probe)، والانتقال من مجرد الضغط على أزرار جاهزة إلى فهم آلية تخاطب السوفت وير مع الهاردوير.',
+          en: 'Operating prepaid 4G Iskraemeco / Wasion meters with MPMS 19 via Optical Probe—moving beyond pre-configured buttons to understand how software dialogues with embedded hardware.'
+        },
+        tags: {
+          ar: ['Iskraemeco / Wasion', 'MPMS 19', 'Optical Probe', 'Embedded Systems'],
+          en: ['Iskraemeco / Wasion', 'MPMS 19', 'Optical Probe', 'Embedded Systems']
+        }
+      },
+      // Index 5: Track 2 - Step 02
+      {
+        id: 't2-02',
+        type: 'tech',
+        num: '02',
+        badge: { ar: '02 / 05', en: '02 / 05' },
+        title: { ar: 'البروتوكولات وطبقات الاتصال', en: 'Protocols & Transport Layers' },
+        body: {
+          ar: 'دراسة بروتوكولات DLMS/COSEM و Modbus، واستيعاب طبقات نقل البيانات محلياً عبر الاتصال التسلسلي (Serial) وعن بُعد عبر شبكات TCP/IP ومودمات وشرائح الـ IoT.',
+          en: 'Mastering DLMS/COSEM and Modbus metering protocols across both local Serial links (optical probe) and remote TCP/IP connections over cellular IoT modems.'
+        },
+        tags: {
+          ar: ['DLMS / COSEM', 'Modbus', 'Serial', 'TCP/IP & IoT'],
+          en: ['DLMS / COSEM', 'Modbus', 'Serial', 'TCP/IP & IoT']
+        }
+      },
+      // Index 6: Track 2 - Step 03
+      {
+        id: 't2-03',
+        type: 'tech',
+        num: '03',
+        badge: { ar: '03 / 05', en: '03 / 05' },
+        title: { ar: 'دورة العمل الكاملة: ERP و AMI', en: 'End-to-End Operations: ERP & AMI' },
+        body: {
+          ar: 'إدارة الدورة الكاملة من تعاقدات العملاء وتوجيه الفنيين للتركيب عبر نظام الـ ERP، إلى سحب الاستهلاكات الشهرية والتحكم عن بُعد عبر أنظمة الـ AMI واكتشاف محدودية وظائفها.',
+          en: 'Managing the full lifecycle from customer contracts and technician dispatch on ERP to remote control and monthly consumption reads on AMI—uncovering off-the-shelf tool limitations.'
+        },
+        tags: {
+          ar: ['ERP System', 'إدارة التعاقدات', 'AMI Operations', 'سحب الاستهلاكات'],
+          en: ['ERP System', 'Dispatch Workflow', 'AMI Operations', 'Monthly Reads']
+        }
+      },
+      // Index 7: Track 2 - Step 04
+      {
+        id: 't2-04',
+        type: 'tech',
+        num: '04',
+        badge: { ar: '04 / 05', en: '04 / 05' },
+        title: { ar: 'بناء نظام AMI مخصص', en: 'Building a Custom AMI System' },
+        body: {
+          ar: 'البداية بسكريبت Python لإتمام المصافحة والاتصال (Serial ثم TCP/IP)، ثم التوسع باستخدام Vibe Coding لبناء نظام AMI متكامل يدعم العمليات الفردية والمجمعة لأكثر من 5 موديلات عدادات كهرباء ومياه.',
+          en: 'Started with a pure Python handshake script (Serial then remote TCP/IP), then scaled via Vibe Coding into a custom AMI supporting single & bulk operations across 5+ electricity and water meter models.'
+        },
+        tags: {
+          ar: ['Python', 'Serial & TCP/IP', 'Vibe Coding', '+5 موديلات عدادات'],
+          en: ['Python', 'Serial & TCP/IP', 'Vibe Coding', '5+ Meter Models']
+        }
+      },
+      // Index 8: Track 2 - Step 05
+      {
+        id: 't2-05',
+        type: 'tech',
+        num: '05',
+        badge: { ar: '05 / 05', en: '05 / 05' },
+        title: { ar: 'دراسة حالة: إنقاذ +9,000 عداد بالهندسة العكسية', en: 'Case Study: Rescuing 9,000+ Meters via Reverse Engineering' },
+        body: {
+          ar: 'التغلب على انقطاع الدعم الفني لموديل يضم أكثر من 9,000 عداد بالموقع عبر إيجاد أداة محلية، وعمل Reverse Engineering لاستخلاص أكواد الـ OBIS ودمجها في نظام الـ AMI المصمم لحل الأعطال ميدانياً.',
+          en: 'Overcame loss of vendor support for 9,000+ installed meters by locating a local utility tool, reverse-engineering its OBIS Codes, and integrating them into our custom AMI to resolve field faults at scale.'
+        },
+        tags: {
+          ar: ['+9,000 عداد', 'Reverse Engineering', 'OBIS Codes', 'حل تشغيلي شامل'],
+          en: ['9,000+ Meters', 'Reverse Engineering', 'OBIS Codes', 'Field Resolution']
+        }
+      }
+    ];
+
+    const stageLabels = {
+      ar: {
+        home: 'البداية',
+        field: 'المسار الميداني',
+        bridge: 'نقطة التحول',
+        tech: 'المسار التقني'
+      },
+      en: {
+        home: 'Overview',
+        field: 'Field Track',
+        bridge: 'The Bridge',
+        tech: 'Technical Track'
+      }
+    };
+
+    const uiText = {
+      ar: {
+        user_name: 'محمد عبدالمنعم',
+        hero_eyebrow: 'أكتوبر 2024 — بداية المسار',
+        hero_title: 'من الميدان إلى البرمجة: رحلتي في عالم العدادات الذكية',
+        hero_subtitle: 'بدأت رحلتي في قطاع المرافق مع شركة مدكور للمرافق في أكتوبر 2024 قادماً من خلفية في كهرباء السلسيون التقليدية، ليتشكل مساري المهني من مسارين متكاملين—الميداني والتقني—لا يكتمل أحدهما بدون الآخر.',
+        d_stat_1_lbl: 'بداية الرحلة في قطاع المرافق',
+        d_stat_2_lbl: 'مساران متكاملان: ميداني وتقني',
+        d_stat_3_lbl: 'موديلات عدادات كهرباء ومياه',
+        d_stat_4_lbl: 'عداد تم حل مشكلاتها بالهندسة العكسية',
+        btn_present: 'وضع العرض',
+        btn_close_pres: '✕ إنهاء العرض',
+        btn_prev: 'السابق',
+        btn_next: 'التالي',
+        t1_short: 'المسار الميداني والتشغيلي',
+        t2_short: 'المسار التقني والبرمجي',
+        t1_title: 'المسار الميداني والتشغيلي',
+        t1_sub_desktop: 'التركيب الاحترافي بعقلية الصيانة، إتقان العدادات غير المباشرة، وتشخيص الأعطال كنقطة انطلاق نحو البرمجة.',
+        t2_title: 'المسار التقني والبرمجي',
+        t2_sub_desktop: 'من فهم الأنظمة المدمجة والبروتوكولات إلى بناء نظام AMI مخصص وإنقاذ أكثر من 9,000 عداد بالهندسة العكسية.',
+        bridge_eyebrow: 'نقطة التحول',
+        bridge_title: 'من تشخيص الهاردوير إلى البرمجة والبروتوكولات',
+        bridge_desc: 'اكتمل المسار الميداني (3 محطات). تشخيص أعطال حساب الاستهلاك (CT/VT) والاتصال المركزي (HES) فتح الباب للانتقال إلى المسار التقني والبرمجي (5 محطات): فهم الأنظمة المدمجة وبناء حلول برمجية تتجاوز محدودية الأدوات الجاهزة.',
+        bridge_strip: 'اكتمل المسار الميداني (3 محطات) ← يبدأ الآن المسار التقني (5 محطات)',
+        home_left_prompt: 'اسحب يميناً للبدء →',
+        home_right_prompt: '← اسحب يساراً',
+        next_right: 'اسحب يميناً للتالي →',
+        home_right: 'اسحب يميناً للرئيسية →',
+        back_left: '← رجوع',
+        next_left: '← اسحب يساراً للتالي',
+        home_left: '← اسحب يساراً للرئيسية',
+        back_right: 'رجوع →'
+      },
+      en: {
+        user_name: 'Mohamed Abdelmenam',
+        hero_eyebrow: 'October 2024 — Career Launch',
+        hero_title: 'From Field Hardware to AMI Software: My Smart Metering Journey',
+        hero_subtitle: 'Starting at Madkour Utilities in October 2024 from a conventional electrical background, my career evolved across two inseparable tracks: Field Operations and Software Engineering.',
+        d_stat_1_lbl: 'Utility Sector Launch',
+        d_stat_2_lbl: 'Integrated Tracks: Field & Tech',
+        d_stat_3_lbl: 'Electricity & Water Meter Models',
+        d_stat_4_lbl: 'Meters Rescued via Reverse Eng.',
+        btn_present: 'Present',
+        btn_close_pres: '✕ Exit Presentation',
+        btn_prev: 'Previous',
+        btn_next: 'Next',
+        t1_short: 'Field & Operational Track',
+        t2_short: 'Technical & Software Track',
+        t1_title: 'Field & Operational Track',
+        t1_sub_desktop: 'Maintainability-first installation, indirect 3-phase metering mastery, and root-cause field diagnostics.',
+        t2_title: 'Technical & Software Track',
+        t2_sub_desktop: 'From embedded systems and protocols to a custom multi-model AMI platform rescuing 9,000+ meters.',
+        bridge_eyebrow: 'THE TURNING POINT',
+        bridge_title: 'From Hardware Diagnostics to Embedded Protocols & Software',
+        bridge_desc: 'Field Track complete (3 milestones). Diagnosing CT/VT metrology and HES connectivity bridged directly into the Technical & Software Track (5 milestones): understanding embedded systems and building custom AMI tools.',
+        bridge_strip: 'Field Track Complete (3 Steps) → Entering Technical Track (5 Steps)',
+        home_left_prompt: 'Swipe Right to Start →',
+        home_right_prompt: '← Swipe Left',
+        next_right: 'Swipe Right for Next →',
+        home_right: 'Swipe Right for Home →',
+        back_left: '← Back',
+        next_left: '← Swipe Left for Next',
+        home_left: '← Swipe Left for Home',
+        back_right: 'Back →'
+      }
+    };
+
+    // ==================== STATE ====================
+    let lang = 'ar';
+    let currentSlideIndex = -1;     // -1 = Mobile Home Screen, 0..8 = slidesData indexes
+    let flowDirection = 'right';    // 'right' = Full Journey (0->1->2->3(Bridge)->4->5->6->7->8->Home) | 'left' = Tech Track (4->5->6->7->8->Home)
+    let presSlideIdx = 0;           // Desktop presentation index (0 = Hero, 1..9 = slidesData[0..8])
+    let desktopStageType = 'home';  // Tracked via scroll observer for Desktop Top Header
+
+    function safeStr(val, fallback = '') {
+      if (val === undefined || val === null) return fallback;
+      return String(val);
+    }
+
+    // ==================== DYNAMIC HEADER STAGE LABEL CONTROLLER ====================
+    function updateHeaderStageLabels() {
+      const mStageEl = document.getElementById('m-current-stage');
+      const dStageEl = document.getElementById('d-current-stage');
+
+      // 1. Mobile Header Stage
+      let mobileType = 'home';
+      if (currentSlideIndex >= 0 && slidesData[currentSlideIndex]) {
+        mobileType = slidesData[currentSlideIndex].type;
+      }
+
+      if (mStageEl) {
+        mStageEl.textContent = safeStr(stageLabels[lang][mobileType]);
+        if (mobileType === 'field') {
+          mStageEl.className = 'text-xs font-bold text-amber-300 truncate transition-colors duration-300';
+        } else if (mobileType === 'bridge') {
+          mStageEl.className = 'text-xs font-bold bg-gradient-to-r from-amber-300 to-sky-300 bg-clip-text text-transparent truncate transition-colors duration-300';
+        } else if (mobileType === 'tech') {
+          mStageEl.className = 'text-xs font-bold text-sky-300 truncate transition-colors duration-300';
+        } else {
+          mStageEl.className = 'text-xs font-bold text-slate-300 truncate transition-colors duration-300';
+        }
+      }
+
+      // 2. Desktop Header Stage
+      if (dStageEl) {
+        dStageEl.textContent = safeStr(stageLabels[lang][desktopStageType]);
+        if (desktopStageType === 'field') {
+          dStageEl.className = 'text-sm font-bold text-amber-300 transition-colors duration-300';
+        } else if (desktopStageType === 'bridge') {
+          dStageEl.className = 'text-sm font-bold bg-gradient-to-r from-amber-300 to-sky-300 bg-clip-text text-transparent transition-colors duration-300';
+        } else if (desktopStageType === 'tech') {
+          dStageEl.className = 'text-sm font-bold text-sky-300 transition-colors duration-300';
+        } else {
+          dStageEl.className = 'text-sm font-bold text-slate-300 transition-colors duration-300';
+        }
+      }
+    }
+
+    // ==================== AMBIENT LIGHTING CONTROLLER ====================
+    function updateAmbientLighting() {
+      const orb1 = document.getElementById('orb-primary');
+      const orb2 = document.getElementById('orb-secondary');
+      if (!orb1 || !orb2) return;
+
+      if (currentSlideIndex === -1) {
+        orb1.style.background = 'radial-gradient(circle, rgba(245,158,11,0.16) 0%, rgba(16,185,129,0.06) 55%, transparent 75%)';
+        orb2.style.background = 'radial-gradient(circle, rgba(56,189,248,0.16) 0%, rgba(99,102,241,0.08) 55%, transparent 75%)';
+        return;
+      }
+
+      const slide = slidesData[currentSlideIndex];
+      if (!slide) return;
+
+      if (slide.type === 'field') {
+        orb1.style.background = 'radial-gradient(circle, rgba(245,158,11,0.23) 0%, rgba(16,185,129,0.08) 55%, transparent 75%)';
+        orb2.style.background = 'radial-gradient(circle, rgba(251,191,36,0.16) 0%, rgba(245,158,11,0.06) 55%, transparent 75%)';
+      } else if (slide.type === 'bridge') {
+        orb1.style.background = 'radial-gradient(circle, rgba(245,158,11,0.26) 0%, rgba(251,191,36,0.09) 55%, transparent 75%)';
+        orb2.style.background = 'radial-gradient(circle, rgba(56,189,248,0.26) 0%, rgba(99,102,241,0.10) 55%, transparent 75%)';
+      } else {
+        orb1.style.background = 'radial-gradient(circle, rgba(56,189,248,0.23) 0%, rgba(99,102,241,0.10) 55%, transparent 75%)';
+        orb2.style.background = 'radial-gradient(circle, rgba(6,182,212,0.18) 0%, rgba(79,70,229,0.09) 55%, transparent 75%)';
+      }
+    }
+
+    // ==================== LANGUAGE TOGGLE ====================
+    function toggleLanguage() {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      applyLanguage();
+    }
+
+    function applyLanguage() {
+      const t = uiText[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.title = lang === 'ar'
+        ? 'محمد عبدالمنعم | رحلتي في عالم العدادات الذكية'
+        : 'Mohamed Abdelmenam | Smart Metering Journey';
+
+      document.querySelectorAll('.lang-btn-text').forEach(el => {
+        el.textContent = lang === 'ar' ? 'EN' : 'عربي';
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t && t[key] !== undefined) {
+          el.textContent = safeStr(t[key]);
+        }
+      });
+
+      updateHeaderStageLabels();
+      renderMobileStage();
+      renderDesktopEditorial();
+      if (!document.getElementById('presentation-overlay').classList.contains('hidden')) {
+        renderPresentationSlide();
+      }
+    }
+
+    // ==================== MOBILE NAVIGATION ENGINE (EXACT INDEX & SWIPE LOGIC) ====================
+    function goToHome() {
+      currentSlideIndex = -1;
+      flowDirection = 'right';
+      updateHeaderStageLabels();
+      updateAmbientLighting();
+      renderMobileStage();
+    }
+
+    function goToSlide(idx, dir) {
+      if (dir !== undefined) flowDirection = dir;
+      currentSlideIndex = idx;
+      updateHeaderStageLabels();
+      updateAmbientLighting();
+      renderMobileStage();
+    }
+
+    // Physical Right Swipe (deltaX > 45px)
+    function handleSwipeRight() {
+      if (currentSlideIndex === -1) {
+        goToSlide(0, 'right');
+        return;
+      }
+
+      if (flowDirection === 'right') {
+        if (currentSlideIndex < slidesData.length - 1) {
+          goToSlide(currentSlideIndex + 1, 'right');
+        } else {
+          goToHome();
+        }
+      } else {
+        if (currentSlideIndex > 4) {
+          goToSlide(currentSlideIndex - 1, 'left');
+        } else {
+          goToHome();
+        }
+      }
+    }
+
+    // Physical Left Swipe (deltaX < -45px)
+    function handleSwipeLeft() {
+      if (currentSlideIndex === -1) {
+        goToSlide(4, 'left');
+        return;
+      }
+
+      if (flowDirection === 'right') {
+        if (currentSlideIndex > 0) {
+          goToSlide(currentSlideIndex - 1, 'right');
+        } else {
+          goToHome();
+        }
+      } else {
+        if (currentSlideIndex < slidesData.length - 1) {
+          goToSlide(currentSlideIndex + 1, 'left');
+        } else {
+          goToHome();
+        }
+      }
+    }
+
+    // ==================== MOBILE STAGE RENDERER (ZERO BOXES, LUMINOUS NUMBERS) ====================
+    function renderMobileStage() {
+      const t = uiText[lang];
+      const stage = document.getElementById('m-parallax-stage');
+      const footer = document.getElementById('m-edge-footer');
+      const hairlineWrap = document.getElementById('m-hairline-wrap');
+      const textDir = lang === 'ar' ? 'rtl' : 'ltr';
+
+      stage.style.transform = 'translateX(0px)';
+      stage.style.opacity = '1';
+
+      // 1. MOBILE HOME SCREEN (currentSlideIndex === -1)
+      if (currentSlideIndex === -1) {
+        hairlineWrap.style.opacity = '0';
+        hairlineWrap.innerHTML = '';
+
+        stage.innerHTML = `
+          <div dir="${textDir}" class="animate-editorial relative w-full my-auto">
+            <div class="inline-flex items-center gap-2.5 mb-4">
+              <span class="h-[1px] w-7 bg-amber-400/80"></span>
+              <span class="font-mono text-[11px] tracking-[0.14em] uppercase text-amber-300 font-semibold">${safeStr(t.hero_eyebrow)}</span>
+            </div>
+
+            <h1 style="font-size: clamp(1.75rem, 7.6vw, 2.45rem);" class="font-black text-white leading-[1.18] tracking-tight mb-4">
+              ${safeStr(t.hero_title)}
+            </h1>
+
+            <p style="font-size: clamp(0.84rem, 3.6vw, 0.96rem);" class="font-light text-slate-300 leading-relaxed mb-7">
+              ${safeStr(t.hero_subtitle)}
+            </p>
+
+            <!-- Hairline Metrics Strip (No Boxes) -->
+            <div class="grid grid-cols-3 border-t border-white/[0.09] pt-3.5 text-start">
+              <div class="pe-2 border-e border-white/[0.09]">
+                <div class="font-mono text-sm font-bold text-amber-300">2 TRACKS</div>
+                <div class="text-[10px] text-slate-400">${lang === 'ar' ? 'ميداني وتقني' : 'Field & Tech'}</div>
+              </div>
+              <div class="px-3 border-e border-white/[0.09]">
+                <div class="font-mono text-sm font-bold text-cyan-300">5+ MODELS</div>
+                <div class="text-[10px] text-slate-400">${lang === 'ar' ? 'نظام AMI مخصص' : 'Custom AMI'}</div>
+              </div>
+              <div class="ps-3">
+                <div class="font-mono text-sm font-bold text-sky-300">+9,000</div>
+                <div class="text-[10px] text-slate-400">${lang === 'ar' ? 'هندسة عكسية' : 'Reverse Eng.'}</div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        footer.innerHTML = `
+          <div class="grid grid-cols-2 items-center">
+            <button
+              type="button"
+              onclick="handleSwipeRight()"
+              class="animate-sway-right flex flex-col items-start text-left pe-3 border-r border-white/[0.08] py-1 focus:outline-none"
+            >
+              <span dir="${textDir}" class="text-xs font-extrabold text-amber-300 leading-snug">${safeStr(t.t1_short)}</span>
+              <span dir="${textDir}" class="font-mono text-[11px] text-amber-200/95 mt-0.5">${safeStr(t.home_left_prompt)}</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="handleSwipeLeft()"
+              class="flex flex-col items-end text-right ps-3 py-1 focus:outline-none opacity-85 hover:opacity-100 transition-opacity"
+            >
+              <span dir="${textDir}" class="text-xs font-extrabold text-cyan-300 leading-snug">${safeStr(t.t2_short)}</span>
+              <span dir="${textDir}" class="font-mono text-[11px] text-cyan-200/90 mt-0.5">${safeStr(t.home_right_prompt)}</span>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // 2. SLIDES 0..8 (INCLUDING DEDICATED BRIDGE SLIDE AT INDEX 3)
+      const slide = slidesData[currentSlideIndex];
+      const isRightFlow = flowDirection === 'right';
+      const isLastSlide = currentSlideIndex === slidesData.length - 1;
+      const localizedTags = (slide.tags && slide.tags[lang]) ? slide.tags[lang] : [];
+
+      // Tappable Hairline Progress Segments
+      hairlineWrap.style.opacity = '1';
+      const activeIndices = isRightFlow ? [0, 1, 2, 3, 4, 5, 6, 7, 8] : [8, 7, 6, 5, 4];
+      hairlineWrap.innerHTML = activeIndices.map(idx => {
+        const s = slidesData[idx];
+        const isReached = isRightFlow ? idx <= currentSlideIndex : idx >= currentSlideIndex;
+        let segColor = 'bg-white/[0.1]';
+        if (isReached) {
+          if (s.type === 'field') segColor = 'bg-amber-400';
+          else if (s.type === 'bridge') segColor = 'bg-gradient-to-r from-amber-400 to-sky-400';
+          else segColor = 'bg-sky-400';
+        }
+        return `
+          <button
+            type="button"
+            onclick="goToSlide(${idx}, '${flowDirection}')"
+            aria-label="Step ${idx + 1}"
+            class="h-[2px] flex-1 rounded-full transition-all duration-300 ${segColor}"
+          ></button>
+        `;
+      }).join('');
+
+      // Render Dedicated Bridge Slide (Index 3)
+      if (slide.type === 'bridge') {
+        stage.innerHTML = `
+          <div dir="${textDir}" class="animate-editorial relative w-full my-auto">
+            <div class="flex items-center justify-between gap-4 mb-3">
+              <div class="luminous-numeral-bridge" aria-hidden="true">⇄</div>
+              <div class="inline-flex items-center gap-2">
+                <span class="h-[1px] w-6 bg-gradient-to-r from-amber-400 to-sky-400"></span>
+                <span class="font-mono text-xs tracking-[0.12em] uppercase text-slate-50 font-bold">
+                  ${safeStr(slide.badge[lang])}
+                </span>
+              </div>
+            </div>
+
+            <h2 style="font-size: clamp(1.48rem, 6.2vw, 1.98rem);" class="font-black text-white leading-[1.22] mb-3.5">
+              ${safeStr(slide.title[lang])}
+            </h2>
+
+            <p style="font-size: clamp(0.85rem, 3.6vw, 0.96rem);" class="font-light text-slate-200 leading-relaxed mb-4">
+              ${safeStr(slide.body[lang])}
+            </p>
+
+            <!-- Animated SVG Signal-to-Code Bridge Line -->
+            <div class="w-full my-3">
+              <svg class="w-full h-7" viewBox="0 0 320 28" fill="none">
+                <defs>
+                  <linearGradient id="mobileBridgeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#F59E0B" />
+                    <stop offset="50%" stop-color="#FFFFFF" />
+                    <stop offset="100%" stop-color="#38BDF8" />
+                  </linearGradient>
+                </defs>
+                <circle cx="8" cy="14" r="3.5" fill="#F59E0B" />
+                <line x1="14" y1="14" x2="306" y2="14" stroke="url(#mobileBridgeGrad)" stroke-width="1.2" stroke-opacity="0.25" />
+                <line x1="14" y1="14" x2="306" y2="14" stroke="url(#mobileBridgeGrad)" stroke-width="1.8" class="animate-signal-flow" />
+                <circle cx="312" cy="14" r="3.5" fill="#38BDF8" />
+              </svg>
+            </div>
+
+            <!-- Hairline-Blended Milestone Text (Zero Boxes) -->
+            <div class="border-t border-white/[0.1] pt-3">
+              <p class="font-mono text-xs font-semibold bg-gradient-to-r from-amber-300 via-white to-sky-300 bg-clip-text text-transparent">
+                ${safeStr(slide.milestone[lang])}
+              </p>
+            </div>
+          </div>
+        `;
+      } else {
+        // Render Standard Field or Tech Slide (Indexes 0, 1, 2, 4, 5, 6, 7, 8)
+        const isField = slide.type === 'field';
+        const numeralClass = isField ? 'luminous-numeral-field' : 'luminous-numeral-tech';
+        const lineColor = isField ? 'bg-amber-400' : 'bg-sky-400';
+        const badgeAccent = isField ? 'text-amber-300' : 'text-sky-300';
+        const tagClass = isField ? 'tag-amber' : 'tag-cyan';
+        const tagsHtml = Array.isArray(localizedTags)
+          ? localizedTags.map(tag => `<span class="editorial-tag ${tagClass}">${safeStr(tag)}</span>`).join('')
+          : '';
+
+        stage.innerHTML = `
+          <div dir="${textDir}" class="animate-editorial relative w-full my-auto">
+            <div class="flex items-end justify-between gap-4 mb-3">
+              <div class="${numeralClass}">${safeStr(slide.num)}</div>
+              <div class="inline-flex items-center gap-2 pb-1">
+                <span class="h-[1px] w-5 ${lineColor}"></span>
+                <span class="font-mono text-xs tracking-[0.14em] uppercase font-bold ${badgeAccent}">
+                  ${safeStr(slide.badge[lang])}
+                </span>
+              </div>
+            </div>
+
+            <h2 style="font-size: clamp(1.42rem, 6vw, 1.92rem);" class="font-black text-white leading-[1.22] mb-3.5">
+              ${safeStr(slide.title[lang])}
+            </h2>
+
+            <p style="font-size: clamp(0.84rem, 3.6vw, 0.96rem);" class="font-light text-slate-200/95 leading-relaxed mb-5">
+              ${safeStr(slide.body[lang])}
+            </p>
+
+            <!-- Hairline Separator + Typographic Inline Tags -->
+            <div class="border-t border-white/[0.09] pt-3.5 flex flex-wrap gap-2">
+              ${tagsHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      // Dynamic Footer Hints Reflecting flowDirection
+      const forwardHintColor = slide.type === 'field' ? 'text-amber-300' : 'text-sky-300';
+
+      if (isRightFlow) {
+        const forwardText = isLastSlide ? safeStr(t.home_right) : safeStr(t.next_right);
+        const backText = safeStr(t.back_left);
+
+        footer.innerHTML = `
+          <div class="flex items-center justify-between">
+            <button
+              type="button"
+              onclick="handleSwipeRight()"
+              class="animate-sway-right flex items-center py-1 text-left focus:outline-none"
+            >
+              <span dir="${textDir}" class="font-mono text-xs font-bold ${forwardHintColor}">
+                ${forwardText}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onclick="handleSwipeLeft()"
+              class="py-1 text-right opacity-80 hover:opacity-100 transition-opacity focus:outline-none"
+            >
+              <span dir="${textDir}" class="font-mono text-[11px] text-slate-300">
+                ${backText}
+              </span>
+            </button>
+          </div>
+        `;
+      } else {
+        const forwardText = isLastSlide ? safeStr(t.home_left) : safeStr(t.next_left);
+        const backText = safeStr(t.back_right);
+
+        footer.innerHTML = `
+          <div class="flex items-center justify-between">
+            <button
+              type="button"
+              onclick="handleSwipeRight()"
+              class="py-1 text-left opacity-80 hover:opacity-100 transition-opacity focus:outline-none"
+            >
+              <span dir="${textDir}" class="font-mono text-[11px] text-slate-300">
+                ${backText}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onclick="handleSwipeLeft()"
+              class="animate-sway-left flex items-center py-1 text-right focus:outline-none"
+            >
+              <span dir="${textDir}" class="font-mono text-xs font-bold ${forwardHintColor}">
+                ${forwardText}
+              </span>
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    // ==================== LIVE TOUCH DRAG & SWIPE GESTURE HANDLER ====================
+    (function initTouchGestures() {
+      const canvas = document.getElementById('mobile-canvas');
+      const stage = document.getElementById('m-parallax-stage');
+      if (!canvas || !stage) return;
+
+      let startX = 0;
+      let startY = 0;
+      let deltaX = 0;
+      let dragging = false;
+      const THRESHOLD = 45;
+
+      function onStart(x, y) {
+        startX = x;
+        startY = y;
+        deltaX = 0;
+        dragging = true;
+        stage.style.transition = 'none';
+      }
+
+      function onMove(x, y) {
+        if (!dragging) return;
+        deltaX = x - startX;
+        const deltaY = y - startY;
+
+        if (Math.abs(deltaX) > Math.abs(deltaY)) {
+          const offset = Math.max(-110, Math.min(110, deltaX * 0.42));
+          const opacity = Math.max(0.45, 1 - Math.abs(deltaX) / 360);
+          stage.style.transform = `translateX(${offset}px)`;
+          stage.style.opacity = `${opacity}`;
+        }
+      }
+
+      function onEnd() {
+        if (!dragging) return;
+        dragging = false;
+        stage.style.transition = 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease';
+
+        if (deltaX > THRESHOLD) {
+          handleSwipeRight();
+        } else if (deltaX < -THRESHOLD) {
+          handleSwipeLeft();
+        } else {
+          stage.style.transform = 'translateX(0px)';
+          stage.style.opacity = '1';
+        }
+      }
+
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      canvas.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      canvas.addEventListener('touchend', onEnd, { passive: true });
+
+      // Pointer drag fallback for desktop mobile-emulator testing
+      canvas.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button === 0) onStart(e.clientX, e.clientY);
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'mouse' && dragging) onMove(e.clientX, e.clientY);
+      });
+      canvas.addEventListener('pointerup', (e) => {
+        if (e.pointerType === 'mouse') onEnd();
+      });
+    })();
+
+    // ==================== DESKTOP SCROLL OBSERVER FOR HEADER STAGE ====================
+    (function initDesktopScrollObserver() {
+      const sections = document.querySelectorAll('#desktop-canvas section[data-stage-type]');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const type = entry.target.getAttribute('data-stage-type');
+            if (type && type !== desktopStageType) {
+              desktopStageType = type;
+              updateHeaderStageLabels();
+            }
+          }
+        });
+      }, { rootMargin: '-30% 0px -50% 0px', threshold: 0.05 });
+
+      sections.forEach(sec => observer.observe(sec));
+    })();
+
+    // ==================== DESKTOP EDITORIAL RENDERER ====================
+    function renderDesktopEditorial() {
+      const fieldSlides = slidesData.filter(s => s.type === 'field');
+      const techSlides = slidesData.filter(s => s.type === 'tech');
+
+      const t1Container = document.getElementById('d-track1-rows');
+      if (t1Container) {
+        t1Container.innerHTML = fieldSlides.map(slide => {
+          const tagsList = (slide.tags && slide.tags[lang]) ? slide.tags[lang] : [];
+          return `
+            <article class="relative py-12 grid grid-cols-12 gap-6 items-start group">
+              <div class="col-span-3 relative flex flex-col gap-2">
+                <span class="luminous-numeral-field block">${safeStr(slide.num)}</span>
+                <span class="font-mono text-xs font-bold tracking-wider uppercase text-amber-300">${safeStr(slide.badge[lang])}</span>
+              </div>
+              <div class="col-span-9">
+                <h3 class="text-2xl lg:text-3xl font-bold text-white mb-4 group-hover:text-amber-300 transition-colors">
+                  ${safeStr(slide.title[lang])}
+                </h3>
+                <p class="text-base lg:text-lg font-light text-slate-300 leading-relaxed max-w-3xl mb-6">
+                  ${safeStr(slide.body[lang])}
+                </p>
+                <div class="flex flex-wrap gap-2.5">
+                  ${tagsList.map(tag => `<span class="editorial-tag tag-amber">${safeStr(tag)}</span>`).join('')}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      const t2Container = document.getElementById('d-track2-rows');
+      if (t2Container) {
+        t2Container.innerHTML = techSlides.map(slide => {
+          const tagsList = (slide.tags && slide.tags[lang]) ? slide.tags[lang] : [];
+          return `
+            <article class="relative py-12 grid grid-cols-12 gap-6 items-start group">
+              <div class="col-span-3 relative flex flex-col gap-2">
+                <span class="luminous-numeral-tech block">${safeStr(slide.num)}</span>
+                <span class="font-mono text-xs font-bold tracking-wider uppercase text-sky-300">${safeStr(slide.badge[lang])}</span>
+              </div>
+              <div class="col-span-9">
+                <h3 class="text-2xl lg:text-3xl font-bold text-white mb-4 group-hover:text-cyan-300 transition-colors">
+                  ${safeStr(slide.title[lang])}
+                </h3>
+                <p class="text-base lg:text-lg font-light text-slate-300 leading-relaxed max-w-3xl mb-6">
+                  ${safeStr(slide.body[lang])}
+                </p>
+                <div class="flex flex-wrap gap-2.5">
+                  ${tagsList.map(tag => `<span class="editorial-tag tag-cyan">${safeStr(tag)}</span>`).join('')}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+    }
+
+    // ==================== DESKTOP FULL-SCREEN PRESENTATION OVERLAY ====================
+    function openPresentationOverlay(startIdx = 0) {
+      presSlideIdx = startIdx;
+      document.getElementById('presentation-overlay').classList.remove('hidden');
+      renderPresentationSlide();
+    }
+
+    function closePresentationOverlay() {
+      document.getElementById('presentation-overlay').classList.add('hidden');
+    }
+
+    function prevPresentationSlide() {
+      presSlideIdx = (presSlideIdx - 1 + 10) % 10;
+      renderPresentationSlide();
+    }
+
+    function nextPresentationSlide() {
+      presSlideIdx = (presSlideIdx + 1) % 10;
+      renderPresentationSlide();
+    }
+
+    function renderPresentationSlide() {
+      const t = uiText[lang];
+      const stage = document.getElementById('pres-stage');
+      const stageNameEl = document.getElementById('pres-stage-name');
+      const dots = document.getElementById('pres-dots');
+      const orb1 = document.getElementById('pres-orb-1');
+      const orb2 = document.getElementById('pres-orb-2');
+      const textDir = lang === 'ar' ? 'rtl' : 'ltr';
+
+      dots.innerHTML = Array.from({ length: 10 }).map((_, i) => `
+        <button
+          type="button"
+          onclick="presSlideIdx = ${i}; renderPresentationSlide();"
+          class="h-1.5 rounded-full transition-all ${i === presSlideIdx ? 'w-7 bg-white' : 'w-1.5 bg-white/25 hover:bg-white/50'}"
+        ></button>
+      `).join('');
+
+      if (presSlideIdx === 0) {
+        if (stageNameEl) {
+          stageNameEl.textContent = safeStr(stageLabels[lang].home);
+          stageNameEl.className = 'text-sm font-bold text-slate-300';
+        }
+        orb1.style.background = 'radial-gradient(circle, rgba(245,158,11,0.18) 0%, transparent 70%)';
+        orb2.style.background = 'radial-gradient(circle, rgba(56,189,248,0.18) 0%, transparent 70%)';
+
+        stage.innerHTML = `
+          <div dir="${textDir}" class="animate-editorial w-full">
+            <div class="inline-flex items-center gap-3 mb-5">
+              <span class="h-[1px] w-10 bg-amber-400"></span>
+              <span class="font-mono text-xs tracking-[0.2em] uppercase text-amber-300">${safeStr(t.hero_eyebrow)}</span>
+            </div>
+            <h1 class="text-4xl lg:text-6xl font-black text-white leading-[1.18] mb-6">
+              ${safeStr(t.hero_title)}
+            </h1>
+            <p class="text-xl lg:text-2xl font-light text-slate-300 leading-relaxed max-w-3xl">
+              ${safeStr(t.hero_subtitle)}
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const slide = slidesData[presSlideIdx - 1];
+      if (stageNameEl) {
+        stageNameEl.textContent = safeStr(stageLabels[lang][slide.type]);
+        if (slide.type === 'field') stageNameEl.className = 'text-sm font-bold text-amber-300';
+        else if (slide.type === 'bridge') stageNameEl.className = 'text-sm font-bold bg-gradient-to-r from-amber-300 to-sky-300 bg-clip-text text-transparent';
+        else stageNameEl.className = 'text-sm font-bold text-sky-300';
+      }
+
+      if (slide.type === 'field') {
+        orb1.style.background = 'radial-gradient(circle, rgba(245,158,11,0.22) 0%, transparent 70%)';
+        orb2.style.background = 'radial-gradient(circle, rgba(251,191,36,0.14) 0%, transparent 70%)';
+      } else if (slide.type === 'bridge') {
+        orb1.style.background = 'radial-gradient(circle, rgba(245,158,11,0.24) 0%, transparent 70%)';
+        orb2.style.background = 'radial-gradient(circle, rgba(56,189,248,0.24) 0%, transparent 70%)';
+      } else {
+        orb1.style.background = 'radial-gradient(circle, rgba(56,189,248,0.22) 0%, transparent 70%)';
+        orb2.style.background = 'radial-gradient(circle, rgba(6,182,212,0.14) 0%, transparent 70%)';
+      }
+
+      const isField = slide.type === 'field';
+      const isBridge = slide.type === 'bridge';
+      const numeralClass = isBridge
+        ? 'luminous-numeral-bridge'
+        : isField ? 'luminous-numeral-field' : 'luminous-numeral-tech';
+      const accentLine = isBridge
+        ? 'bg-gradient-to-r from-amber-400 to-sky-400'
+        : isField ? 'bg-amber-400' : 'bg-sky-400';
+      const accentText = isBridge
+        ? 'bg-gradient-to-r from-amber-300 to-sky-300 bg-clip-text text-transparent font-bold'
+        : isField ? 'text-amber-300 font-bold' : 'text-sky-300 font-bold';
+      const tagClass = isBridge ? 'tag-bridge' : isField ? 'tag-amber' : 'tag-cyan';
+      const tagsList = (slide.tags && slide.tags[lang]) ? slide.tags[lang] : [];
+
+      stage.innerHTML = `
+        <div dir="${textDir}" class="animate-editorial relative w-full">
+          <div class="relative z-10 max-w-3xl">
+            <div class="flex items-end justify-between gap-6 mb-5">
+              <div class="${numeralClass}">${safeStr(slide.num)}</div>
+              <div class="inline-flex items-center gap-3 pb-1">
+                <span class="h-[1px] w-8 ${accentLine}"></span>
+                <span class="font-mono text-xs tracking-[0.16em] uppercase ${accentText}">
+                  ${safeStr(slide.badge[lang])}
+                </span>
+              </div>
+            </div>
+
+            <h2 class="text-3xl lg:text-5xl font-black text-white leading-[1.2] mb-6">
+              ${safeStr(slide.title[lang])}
+            </h2>
+
+            <p class="text-lg lg:text-2xl font-light text-slate-200 leading-relaxed mb-8">
+              ${safeStr(slide.body[lang])}
+            </p>
+
+            ${isBridge && slide.milestone ? `
+              <div class="border-t border-b border-white/[0.1] py-3.5 mb-6">
+                <span class="font-mono text-sm bg-gradient-to-r from-amber-300 via-white to-sky-300 bg-clip-text text-transparent font-semibold">
+                  ${safeStr(slide.milestone[lang])}
+                </span>
+              </div>
+            ` : ''}
+
+            <div class="border-t border-white/[0.08] pt-5 flex flex-wrap gap-2.5">
+              ${tagsList.map(tag => `<span class="editorial-tag ${tagClass}">${safeStr(tag)}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Keyboard Support for Presentation Overlay
+    document.addEventListener('keydown', (e) => {
+      const overlay = document.getElementById('presentation-overlay');
+      if (!overlay || overlay.classList.contains('hidden')) return;
+
+      if (e.key === 'Escape') closePresentationOverlay();
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextPresentationSlide();
+      }
+      if (e.key === 'ArrowLeft') prevPresentationSlide();
+    });
+
+    // Desktop Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const bar = document.getElementById('d-scroll-progress');
+      if (!bar) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      bar.style.width = `${pct}%`;
+    }, { passive: true });
+
+    // Initial Boot
+    applyLanguage();
+  </script>
+</body>
+</html>
