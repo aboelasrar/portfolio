@@ -44,6 +44,8 @@
     html[lang="ar"] body { font-family: 'Cairo', sans-serif; }
     html[lang="en"] body { font-family: 'Plus Jakarta Sans', sans-serif; }
 
+    @media (max-width: 1023px) { #d-current-stage { display: none !important; } }
+
     /* Mobile Zero-Scroll Viewport Lock (<= 768px) */
     @media (max-width: 768px) {
       html, body, #mobile-canvas {
@@ -269,14 +271,14 @@
     <!-- Minimal Top Bar: User Name + Dynamic Current Stage + Section Links + Language & Present Buttons -->
     <header class="sticky top-0 z-40 bg-obsidian/80 backdrop-blur-md border-b border-white/[0.08]">
       <div class="mx-auto flex max-w-6xl items-center justify-between px-8 py-4">
-        <a href="#sec-home" class="flex items-center gap-3 group">
+        <a href="#sec-home" class="flex items-center gap-3 group whitespace-nowrap shrink-0">
           <span class="text-sm font-extrabold text-white tracking-tight" data-i18n="user_name">محمد عبدالمنعم</span>
-          <span class="h-4 w-[1px] bg-white/20"></span>
-          <span id="d-current-stage" class="text-sm font-bold text-amber-300 transition-colors duration-300">البداية</span>
+          <span class="hidden lg:block h-4 w-[1px] bg-white/20"></span>
+          <span id="d-current-stage" class="hidden lg:inline text-sm font-bold text-amber-300 transition-colors duration-300">البداية</span>
         </a>
 
-        <nav class="hidden md:flex items-center gap-3 lg:gap-6 text-xs font-medium text-slate-400">
-          <a href="#sec-home" class="hover:text-white transition-colors">00</a>
+        <nav class="hidden md:flex items-center gap-4 lg:gap-6 text-xs whitespace-nowrap font-medium text-slate-400">
+          <a href="#sec-home" class="hidden lg:inline hover:text-white transition-colors">00</a>
           <a href="#sec-track1" class="hover:text-amber-300 transition-colors"><bdi dir="ltr">01 // Field</bdi></a>
           <a href="#sec-bridge" class="hover:text-white transition-colors">Bridge</a>
           <a href="#sec-track2" class="hover:text-cyan-300 transition-colors"><bdi dir="ltr">02 // Tech</bdi></a>
@@ -284,7 +286,7 @@
           <a href="#sec-contact" class="hover:text-amber-300 transition-colors"><bdi dir="ltr">04 // Contact</bdi></a>
         </nav>
 
-        <div class="flex items-center gap-6">
+        <div class="flex items-center gap-4 lg:gap-6 shrink-0 whitespace-nowrap">
           <button
             type="button"
             onclick="openPresentationOverlay(0)"
@@ -333,19 +335,19 @@
         <!-- Typographic Metrics Separated by 1px Hairlines (Zero Boxes) -->
         <div class="grid grid-cols-4 border-t border-white/[0.08] pt-10">
           <div class="pe-6 border-e border-white/[0.08]">
-            <div class="font-mono text-2xl lg:text-3xl font-semibold text-amber-300 mb-1.5">OCT 2024</div>
+            <div class="font-mono text-base md:text-lg lg:text-2xl xl:text-3xl font-semibold text-amber-300 mb-1.5">OCT 2024</div>
             <div class="text-xs lg:text-sm text-slate-400" data-i18n="d_stat_1_lbl">بداية الرحلة في قطاع المرافق</div>
           </div>
           <div class="px-6 border-e border-white/[0.08]">
-            <div class="font-mono text-2xl lg:text-3xl font-semibold text-white mb-1.5 whitespace-nowrap" dir="ltr">FIELD → CODE</div>
+            <div class="font-mono text-base md:text-lg lg:text-2xl xl:text-3xl font-semibold text-white mb-1.5 whitespace-nowrap" dir="ltr">FIELD → CODE</div>
             <div class="text-xs lg:text-sm text-slate-400" data-i18n="d_stat_2_lbl">من تركيب العدادات وتشخيص أعطالها إلى بناء نظام برمجي خاص للتحكم فيها</div>
           </div>
           <div class="px-6 border-e border-white/[0.08]">
-            <div class="font-mono text-2xl lg:text-3xl font-semibold text-cyan-300 mb-1.5 whitespace-nowrap" dir="ltr">5+ MODELS</div>
+            <div class="font-mono text-base md:text-lg lg:text-2xl xl:text-3xl font-semibold text-cyan-300 mb-1.5 whitespace-nowrap" dir="ltr">5+ MODELS</div>
             <div class="text-xs lg:text-sm text-slate-400" data-i18n="d_stat_3_lbl">موديلات عدادات كهرباء ومياه يدعمها النظام الذي بنيته</div>
           </div>
           <div class="ps-6">
-            <div class="font-mono text-2xl lg:text-3xl font-semibold text-sky-300 mb-1.5 whitespace-nowrap" dir="ltr">9,000+ METERS</div>
+            <div class="font-mono text-base md:text-lg lg:text-2xl xl:text-3xl font-semibold text-sky-300 mb-1.5 whitespace-nowrap" dir="ltr">9,000+ METERS</div>
             <div class="text-xs lg:text-sm text-slate-400" data-i18n="d_stat_4_lbl">عداد بلا دعم من المصنّع، حللت أعطالها بالهندسة العكسية</div>
           </div>
         </div>
@@ -721,7 +723,7 @@
           en: 'Started with a pure Python handshake script (Serial then remote TCP/IP), then scaled via Vibe Coding into a custom AMI supporting single & bulk operations across 5+ electricity and water meter models. My role: designing the system logic, testing on real meters, and validating every result.'
         },
         tags: {
-          ar: ['Python', 'Serial & TCP/IP', 'Vibe Coding', '+5 موديلات عدادات'],
+          ar: ['Python', 'Serial & TCP/IP', 'Vibe Coding', 'أكثر من 5 موديلات عدادات'],
           en: ['Python', 'Serial & TCP/IP', 'Vibe Coding', '5+ Meter Models']
         }
       },
@@ -731,13 +733,13 @@
         type: 'tech',
         num: '05',
         badge: { ar: '05 / 05', en: '05 / 05' },
-        title: { ar: 'دراسة حالة: حل أعطال 9,000+ عداد بعد انقطاع دعم الشركة المصنّعة', en: 'Case Study: Fixing 9,000+ Meters After the Manufacturer Stopped Support' },
+        title: { ar: 'دراسة حالة: حل أعطال أكثر من 9,000 عداد بعد انقطاع دعم الشركة المصنّعة', en: 'Case Study: Fixing 9,000+ Meters After the Manufacturer Stopped Support' },
         body: {
           ar: 'التغلب على انقطاع الدعم الفني لموديل يضم أكثر من 9,000 عداد بالموقع عبر إيجاد أداة محلية، وعمل Reverse Engineering لاستخلاص أكواد الـ OBIS ودمجها في نظام الـ AMI المصمم لحل الأعطال ميدانياً.',
           en: 'Overcame loss of vendor support for 9,000+ installed meters by locating a local utility tool, reverse-engineering its OBIS Codes, and integrating them into our custom AMI to resolve field faults at scale.'
         },
         tags: {
-          ar: ['9,000+ عداد', 'Reverse Engineering', 'OBIS Codes', 'حل تشغيلي شامل'],
+          ar: ['أكثر من 9,000 عداد', 'Reverse Engineering', 'OBIS Codes', 'حل تشغيلي شامل'],
           en: ['9,000+ Meters', 'Reverse Engineering', 'OBIS Codes', 'Field Resolution']
         }
       }
