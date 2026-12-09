@@ -280,7 +280,8 @@
           <a href="#sec-track1" class="hover:text-amber-300 transition-colors"><bdi dir="ltr">01 // Field</bdi></a>
           <a href="#sec-bridge" class="hover:text-white transition-colors">Bridge</a>
           <a href="#sec-track2" class="hover:text-cyan-300 transition-colors"><bdi dir="ltr">02 // Tech</bdi></a>
-          <a href="#sec-contact" class="hover:text-amber-300 transition-colors"><bdi dir="ltr">03 // Contact</bdi></a>
+          <a href="#sec-impact" class="hover:text-cyan-300 transition-colors"><bdi dir="ltr">03 // Impact</bdi></a>
+          <a href="#sec-contact" class="hover:text-amber-300 transition-colors"><bdi dir="ltr">04 // Contact</bdi></a>
         </nav>
 
         <div class="flex items-center gap-6">
@@ -451,6 +452,29 @@
           <div class="flex-1 min-w-0 flex flex-col justify-center border border-cyan-400/50 px-4 py-6 text-center text-cyan-300">Custom AMI (Python)<div class="mt-1 text-[11px] text-slate-400">OBIS · Single &amp; Bulk · 5+ Models</div></div>
           <span class="self-center shrink-0 text-2xl text-slate-400">→</span>
           <div class="flex-1 min-w-0 flex flex-col justify-center border border-white/20 px-4 py-6 text-center text-slate-200">Readings &amp; Control<div class="mt-1 text-[11px] text-slate-400">Monthly Consumption · Faults</div></div>
+        </div>
+      </section>
+
+      <!-- IMPACT -->
+      <section id="sec-impact" class="py-20 border-t border-white/[0.08]">
+        <div class="inline-flex items-center gap-3 mb-3">
+          <span class="h-[1px] w-8 bg-cyan-400"></span>
+          <span class="font-mono text-xs tracking-[0.2em] uppercase text-cyan-300">IMPACT</span>
+        </div>
+        <h2 class="text-3xl lg:text-4xl font-black text-white mb-12 leading-[1.5]" data-i18n="impact_title">أثر المنظومة على العمل</h2>
+        <div class="grid grid-cols-3 border-t border-white/[0.08] pt-10">
+          <div class="px-6 first:ps-0 last:pe-0 border-e last:border-e-0 border-white/[0.08]">
+            <h3 class="text-lg font-extrabold text-amber-300 mb-3 leading-snug" data-i18n="impact_1_t">أقل وقت في الأعطال</h3>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="impact_1_d">تشخيص الأعطال عن بُعد وتحديدها مبكرًا بدل البحث عنها ميدانيًا عداد بعد عداد.</p>
+          </div>
+          <div class="px-6 first:ps-0 last:pe-0 border-e last:border-e-0 border-white/[0.08]">
+            <h3 class="text-lg font-extrabold text-white mb-3 leading-snug" data-i18n="impact_2_t">شغل منظّم قبل نزول الفنيين</h3>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="impact_2_d">سحب الاستهلاكات قبل النزول الميداني، فيعرف الفريق العدادات التي تحتاج تدخلًا ويخرج بخطة واضحة.</p>
+          </div>
+          <div class="px-6 first:ps-0 last:pe-0 border-e last:border-e-0 border-white/[0.08]">
+            <h3 class="text-lg font-extrabold text-cyan-300 mb-3 leading-snug" data-i18n="impact_3_t">مرونة في إضافة العدادات والموديلات</h3>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="impact_3_d">حرية إضافة العدادات واختيارها، ودعم موديلات مختلفة داخل نفس المنظومة بدون بناء حل جديد لكل موديل.</p>
+          </div>
         </div>
       </section>
 
@@ -738,6 +762,13 @@
       ar: {
         user_name: 'محمد عبدالمنعم',
         contact_title: 'تواصل معي',
+        impact_title: 'أثر المنظومة على العمل',
+        impact_1_t: 'أقل وقت في الأعطال',
+        impact_1_d: 'تشخيص الأعطال عن بُعد وتحديدها مبكرًا بدل البحث عنها ميدانيًا عداد بعد عداد.',
+        impact_2_t: 'شغل منظّم قبل نزول الفنيين',
+        impact_2_d: 'سحب الاستهلاكات قبل النزول الميداني، فيعرف الفريق العدادات التي تحتاج تدخلًا ويخرج بخطة واضحة.',
+        impact_3_t: 'مرونة في إضافة العدادات والموديلات',
+        impact_3_d: 'حرية إضافة العدادات واختيارها، ودعم موديلات مختلفة داخل نفس المنظومة بدون بناء حل جديد لكل موديل.',
         m_contact_btn: 'تواصل',
         btn_cv: 'تحميل السيرة الذاتية (PDF)',
         contact_sub: 'متاح لفرص العمل في مجال العدادات الذكية وأنظمة AMI.',
@@ -775,6 +806,13 @@
       en: {
         user_name: 'Mohamed Abdelmenam',
         contact_title: 'Get in Touch',
+        impact_title: 'What the System Changed at Work',
+        impact_1_t: 'Less Time on Faults',
+        impact_1_d: 'Faults are diagnosed remotely and caught early, instead of being hunted down in the field meter by meter.',
+        impact_2_t: 'Organized Work Before Dispatch',
+        impact_2_d: 'Consumption is pulled before technicians head out, so the team knows which meters need attention and goes with a clear plan.',
+        impact_3_t: 'Flexible Meters & Models',
+        impact_3_d: 'Freely add and select meters, and support different meter models within one platform, without building a new solution for each.',
         m_contact_btn: 'Contact',
         btn_cv: 'Download CV (PDF)',
         contact_sub: 'Open to opportunities in smart metering and AMI systems.',
