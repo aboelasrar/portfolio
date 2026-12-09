@@ -343,11 +343,11 @@
             <div class="text-xs lg:text-sm text-slate-400" data-i18n="d_stat_2_lbl">من تركيب العدادات وتشخيص أعطالها إلى بناء نظام برمجي خاص للتحكم فيها</div>
           </div>
           <div class="px-6 border-e border-white/[0.08]">
-            <div class="font-mono text-base md:text-lg lg:text-2xl xl:text-3xl font-semibold text-cyan-300 mb-1.5 whitespace-nowrap" dir="ltr">5+ MODELS</div>
+            <div class="font-mono text-base md:text-lg lg:text-2xl xl:text-3xl font-semibold text-cyan-300 mb-1.5 whitespace-nowrap"><bdi data-i18n="kpi_models">5+ MODELS</bdi></div>
             <div class="text-xs lg:text-sm text-slate-400" data-i18n="d_stat_3_lbl">موديلات عدادات كهرباء ومياه يدعمها النظام الذي بنيته</div>
           </div>
           <div class="ps-6">
-            <div class="font-mono text-base md:text-lg lg:text-2xl xl:text-3xl font-semibold text-sky-300 mb-1.5 whitespace-nowrap" dir="ltr">9,000+ METERS</div>
+            <div class="font-mono text-base md:text-lg lg:text-2xl xl:text-3xl font-semibold text-sky-300 mb-1.5 whitespace-nowrap"><bdi data-i18n="kpi_meters">9,000+ METERS</bdi></div>
             <div class="text-xs lg:text-sm text-slate-400" data-i18n="d_stat_4_lbl">عداد بلا دعم من المصنّع، حللت أعطالها بالهندسة العكسية</div>
           </div>
         </div>
@@ -451,7 +451,7 @@
           <span class="self-center shrink-0 text-2xl text-slate-400">⇄</span>
           <div class="flex-1 min-w-0 flex flex-col justify-center border border-white/20 px-4 py-6 text-center text-slate-200">4G Modem<div class="mt-1 text-[11px] text-slate-400">TCP/IP</div></div>
           <span class="self-center shrink-0 text-2xl text-slate-400">⇄</span>
-          <div class="flex-1 min-w-0 flex flex-col justify-center border border-cyan-400/50 px-4 py-6 text-center text-cyan-300">Custom AMI (Python)<div class="mt-1 text-[11px] text-slate-400">OBIS · Single &amp; Bulk · 5+ Models</div></div>
+          <div class="flex-1 min-w-0 flex flex-col justify-center border border-cyan-400/50 px-4 py-6 text-center text-cyan-300">Custom AMI (Python)<div class="mt-1 text-[11px] text-slate-400">OBIS · Single &amp; Bulk · Multi-Model</div></div>
           <span class="self-center shrink-0 text-2xl text-slate-400">→</span>
           <div class="flex-1 min-w-0 flex flex-col justify-center border border-white/20 px-4 py-6 text-center text-slate-200">Readings &amp; Control<div class="mt-1 text-[11px] text-slate-400">Monthly Consumption · Faults</div></div>
         </div>
@@ -764,6 +764,8 @@
       ar: {
         user_name: 'محمد عبدالمنعم',
         contact_title: 'تواصل معي',
+        kpi_models: 'أكثر من 5',
+        kpi_meters: 'أكثر من 9,000',
         impact_title: 'أثر المنظومة على العمل',
         impact_1_t: 'أقل وقت في الأعطال',
         impact_1_d: 'تشخيص الأعطال عن بُعد وتحديدها مبكرًا بدل البحث عنها ميدانيًا عداد بعد عداد.',
@@ -808,6 +810,8 @@
       en: {
         user_name: 'Mohamed Abdelmenam',
         contact_title: 'Get in Touch',
+        kpi_models: '5+ MODELS',
+        kpi_meters: '9,000+ METERS',
         impact_title: 'What the System Changed at Work',
         impact_1_t: 'Less Time on Faults',
         impact_1_d: 'Faults are diagnosed remotely and caught early, instead of being hunted down in the field meter by meter.',
@@ -1061,11 +1065,11 @@
                 <div class="text-[10px] text-slate-400">${lang === 'ar' ? 'ميداني وتقني' : 'Field & Tech'}</div>
               </div>
               <div class="px-3 border-e border-white/[0.09]">
-                <div class="font-mono text-sm font-bold text-cyan-300 whitespace-nowrap" dir="ltr">5+ MODELS</div>
+                <div class="font-mono text-sm font-bold text-cyan-300 whitespace-nowrap"><bdi>${lang === 'ar' ? 'أكثر من 5' : '5+ MODELS'}</bdi></div>
                 <div class="text-[10px] text-slate-400">${lang === 'ar' ? 'نظام AMI مخصص' : 'Custom AMI'}</div>
               </div>
               <div class="ps-3">
-                <div class="font-mono text-sm font-bold text-sky-300" dir="ltr">9,000+</div>
+                <div class="font-mono text-sm font-bold text-sky-300"><bdi>${lang === 'ar' ? 'أكثر من 9,000' : '9,000+'}</bdi></div>
                 <div class="text-[10px] text-slate-400">${lang === 'ar' ? 'هندسة عكسية' : 'Reverse Eng.'}</div>
               </div>
             </div>
